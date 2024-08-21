@@ -1,0 +1,35 @@
+# TCP/IP-verkot
+
+Nykyisin lähes kaikki tietokoneverkot toimivat **TCP/IP**-protokollan varassa. Se on lyhenne sanoista **Transmission Control Protocol / Internet Protocol**. Liikenne internetissä liikkuu IP-osoitteiden perusteella. Käyttäjät eivät kuitenkaan kirjoita osoitteita suoraan, vaan käyttävät koneiden nimiä. Yleensä nimi selviää hakukonetta, kuten Googlea tai Bingiä tai DuckDuckGo käyttämällä. **DNS-palvelu (Domain Name Service)** vaihtaa nimen sitä vastaavaksi IP-osoitteeksi.
+
+## IP-osoitteet
+Nykyisin käytetään rinnan kahta erilaista IP-osoitejärjestelmää **IPv6** ja **IPv4**.
+IPv6 on uudempi standardi, jossa osoitten pituus 128 bittiä, joista 48 bittiä on koneen verkkokortin osoitetta. Pääosa järjestelmistä kuitenkin käyttää edelleen vanhaa 32 bittistä IPv4 standardia. Siinä IP-osoite on ns. looginen osoite, jonka käyttäjä tai koneen asentaja määrittelee koneelle. Sen lisäksi määritellään ns. **verkkopeite** eli **maski**, joka kertoo, mitkä bitit osoitteesta kuuluvat verkon osoitteeseen ja mitkä ovat koneen osoitteita verkon sisällä. Lisäksi tarvitaan vielä erillinen fyysinen osoite, jota kutsutaan **MAC-osoitteeksi** (Media Access Control).
+
+## Luokan A253 koneen asetukset
+`ipconfig /all` -komennolla katsottuna koneen verkkoasetukset ovat seuraavat:
+
+```shell
+Ethernet adapter vEthernet (Bridged):
+
+   Connection-specific DNS Suffix  . : starasoft.intra
+   Description . . . . . . . . . . . : Hyper-V Virtual Ethernet Adapter #2
+   Physical Address. . . . . . . . . : 84-A9-3E-8C-24-89
+   DHCP Enabled. . . . . . . . . . . : Yes
+   Autoconfiguration Enabled . . . . : Yes
+   Link-local IPv6 Address . . . . . : fe80::cbb1:3e3a:2266:50c9%15(Preferred)
+   IPv4 Address. . . . . . . . . . . : 192.168.253.102(Preferred)
+   Subnet Mask . . . . . . . . . . . : 255.255.255.0
+   Lease Obtained. . . . . . . . . . : Sunday, 18 August 2024 23.31.30
+   Lease Expires . . . . . . . . . . : Monday, 26 August 2024 23.31.28
+   Default Gateway . . . . . . . . . : 192.168.253.1
+   DHCP Server . . . . . . . . . . . : 10.66.0.2
+   DHCPv6 IAID . . . . . . . . . . . : 411347262
+   DHCPv6 Client DUID. . . . . . . . : 00-01-00-01-2D-E1-38-23-84-A9-3E-8C-24-89
+   DNS Servers . . . . . . . . . . . : 10.66.0.2
+                                       10.66.0.3
+   NetBIOS over Tcpip. . . . . . . . : Enabled
+```
+Näiden tietojen perusteella saadaan piirrettyä kaaviokuva luokan verkosta:
+
+![Luokan verkko](https://github.com/user-attachments/assets/aa10791e-3e60-44af-9bff-f868b3f09a92)
