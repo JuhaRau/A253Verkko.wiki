@@ -63,5 +63,5 @@ Jaetaan verkko kahtia lisäämällä maskiin 1 bitti `10.0.0.0/9` ja uusi desima
 
 | Painoarvo | 7 | 6 | 5 | 4 | 3 | 2 | 1 | 0 |
 |---|---|---|---|---|---|---|---|---|
-2:n potenssi | 2^7 | 2^6 | 2^5 | 2^4 | 2^3 | 2^2 | 2^1 | 2^0 
+2:n potenssi | ^2^7 | 2^6 | 2^5 | 2^4 | 2^3 | 2^2 | 2^1 | 2^0 
 Desimaaliluku | 128 | 64 | 32 | 16 | 8 | 4 | 2 | 1
