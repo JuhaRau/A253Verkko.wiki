@@ -40,7 +40,7 @@ IPv4 osoitteessa on 32 bittiä. Osoite koostuu kone-osasta (host) ja verkko-osas
 
 ### Luokalliset IP-osoitteet
 | Luokka | Bittimaski | Desimaalimaski | Osoitealue | osoitteita / verkko |
-|---|---|---|---|
+|---|---|---|---|---|
 A | /8 | 255.0.0.0 | 0.0.0.0 - 127.255.255.255 | 16 milj.
 B | /16 | 255.255.0.0 | 128.0.0.0 - 191.255.255.255 | 65536
 C | /24 | 255.255.255.0 | 192.0.0.0 - 223.255.255.255 | 256
