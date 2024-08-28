@@ -108,10 +108,10 @@ Esimerkkejä seuraavassa taulukossa:
 
 Taulukon kolmessa ensimmäisessä esimerkissä verkko- ja koneosan raja menee okteteittain. Viimeisessä on tehty maksimaalinen aliverkotus. Koneosaan jää ainoastaan 2 bittiä.
 
-* '00' verkko-osoite, 0 desimaalilukuna
-* '01' koneosoite, 1 desimaalilukuna
-* '10' koneosoite, 2 desimaalilukuna
-* '11' suunnattu, levitysosoite 3 desimaalilukuna
+* 00 verkko-osoite, 0 desimaalilukuna
+* 01 koneosoite, 1 desimaalilukuna
+* 10 koneosoite, 2 desimaalilukuna
+* 11 suunnattu, levitysosoite 3 desimaalilukuna
 
 ![Kotiverkko](https://github.com/user-attachments/assets/69f85f22-283a-477a-954c-af0e371baf51)
 
