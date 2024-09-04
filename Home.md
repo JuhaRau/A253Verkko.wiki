@@ -151,7 +151,7 @@ Kun tietokone haluaa lähettää dataa toiselle tietokoneelle, se selvittää en
 
 ARP-kyselyiden vastaukset tallennetaan tietokoneen ARP-välimuistiin (ARP Cache) Windows-koneissa tietoa pidetään välimuistissa 4minuuttia. Aktiivilaitteiden ARP-välimuisteissa yleensä puoli tuntia. Arp-välimuistin sisällön saa näkyviin komennolla 'arp -a'
 
-'''shell'''
+```shell
 C:\Users\joku>arp -a
 
 Interface: 192.168.253.102 --- 0xd
@@ -182,4 +182,4 @@ Interface: 192.168.253.102 --- 0xd
   224.0.0.252           01-00-5e-00-00-fc     static
   239.255.255.250       01-00-5e-7f-ff-fa     static
   255.255.255.255       ff-ff-ff-ff-ff-ff     static
-'''
+```
