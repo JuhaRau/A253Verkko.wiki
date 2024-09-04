@@ -1,0 +1,3 @@
+# Kapselointi
+Tietoliikenteessä käytetään samanaikaisesti useita eri tiedonsiitoon liittyviä sääntöjä ja menetelmiä, joita kutsutaan **protokolliksi**. MAC-osoitteet kuuluvat **Ethernet**-protokollaan, osoitteet IP-protokollaan. Usein puhutaan protokolla pinoista (protocol stack). Internet-liikenne perustuu TCP/IP-protokollapinoon- Pinossa on useita eri protokollia, jotka hoitavat vain niille kuuluvia tehtäviä ottamatta kantaa muiden protokollien tietoihin. Toinen tapa kuvata protokollien toimintaa on kuvata niitä sisäkkäisinä kapseleina (encapsule).
+![TCPIPPino](https://github.com/user-attachments/assets/8ea321a2-d191-40ab-942f-0539799f97ed)
