@@ -23,3 +23,31 @@ Kuvassa näkyy kapseloinnin pariaate. Ethernet-kehys kuljettaa sisällään IP-p
 Soketti (Socket) tarkoittaa sananmukaisesti pistotulppaa. Töpselissä on kaksi nastaa. Samoin tietoliikenneyhteys muodostuu kahden tiedon IP-osoitten ja porttinumeron perusteella. Palvelinsovelluksilla on aina tietty kiinteä porttinumero. Esim. Web-sovellusten http:n porttinumero on 80, SQL Serverin 1433. Asiakasohjelma, kuten selain käyttää dynaamisia porttinumeroita, eli jotain vapaata numeroa, joka ei ole käytössä. Kun selain muodostaa yhteyden web-palvelimeen sen IP-osoitten ja TCP-porttinumeron `80` perusteella. Samalla se ilmoittaa oman IP-osoitteensa IP-datagrammissa ja sen portin numeron, johon haluaa ladatun sivun TCP-segmentin lähettäjän porttinumeron avulla.
 
 Porttinumeroita voi tarkistella komennolla 'netstat'. Se kertoo, mitä soketteja on käytössä. Palvelimen portit eli ns. kuuntelevat portit voi selvittää komennolla 'netstat -a'
+
+``` shell
+  TCP    0.0.0.0:49726          a253-02:0              LISTENING
+  TCP    0.0.0.0:49750          a253-02:0              LISTENING
+  TCP    127.0.0.1:49720        a253-02:49721          ESTABLISHED
+  TCP    127.0.0.1:49721        a253-02:49720          ESTABLISHED
+  TCP    127.0.0.1:55888        a253-02:0              LISTENING
+  TCP    127.0.0.1:56026        a253-02:56027          ESTABLISHED
+  TCP    127.0.0.1:56027        a253-02:56026          ESTABLISHED
+  TCP    127.0.0.1:56028        a253-02:56029          ESTABLISHED
+  TCP    127.0.0.1:56029        a253-02:56028          ESTABLISHED
+  TCP    172.19.96.1:139        a253-02:0              LISTENING
+  TCP    192.168.253.102:139    a253-02:0              LISTENING
+  TCP    192.168.253.102:7680   A251-12:52680          TIME_WAIT
+  TCP    192.168.253.102:7680   A253-05:61829          ESTABLISHED
+  TCP    192.168.253.102:7680   A253-10:50281          TIME_WAIT
+  TCP    192.168.253.102:7680   A253-10:50286          TIME_WAIT
+  TCP    192.168.253.102:7680   A253-10:50290          TIME_WAIT
+  TCP    192.168.253.102:55722  20.199.120.151:https   ESTABLISHED
+  TCP    192.168.253.102:55871  10.66.0.162:microsoft-ds  ESTABLISHED
+  TCP    192.168.253.102:55897  stara-sccm:10123       ESTABLISHED
+  TCP    192.168.253.102:55936  a2-22-244-227:https    CLOSE_WAIT
+  TCP    192.168.253.102:55937  a2-22-244-241:https    CLOSE_WAIT
+```
+
+Jos tilana on 'ESTABLISHED' koneesta on aktiivinen yhteys toiseen koneeseen. 'TIME_WAIT'-tila kertoo, että yhteyttä ollaan lopettamassa, mutta odotetaan vielä mahdollisesti puuttuvia paketteja. 'CLOSE_WAIT'-tilassa on yhteyden aloittaja ilmoittanu katkaisevansa yhteyden, mutta odottaa toisen pään ilmoittavan myös yheyden katkaisemisesta. 'LISTENING' kertoo, että koneessa on palvelinsovellus, joka käyttää porttia ja ottaa vastaan yheyksiä ulkopuolelta.
+
+![soketti](https://github.com/user-attachments/assets/8be16cd1-e2ee-4ac2-b96a-1a3da82218f4)
