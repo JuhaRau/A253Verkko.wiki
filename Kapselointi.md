@@ -65,3 +65,5 @@ Kuvassa NAPT-palvelu luo uudet soketit paluupaketteja varten. Niissä vastaanott
 |---|---|---|---|
 192.168.253.102 : 32101 | 135.181.140.230 : 447 | 83.138.183.2 : 10001 | 135.181.140.230 : 447
 192.168.253.150 : 12553 | 135.181.140.230 : 447 | 83.138.183.2 : 10002 | 135.181.140.230 : 447
+
+Taulukossa ei todellisuudessa muuteta vastaanottajan sokettia. Protokolla mahdollistaa kuitenkin myös sen muuttamisen, jolloin lähettäjän IP-osoite ja portit voidaan piilottaa käyttäjiltä. Tätä ominaisuutta ei juurikaan nykyaikana enää käytetä. Tämä on esimerkki ns. dynaamisesta osoitteen käännöstä, jolla mahdollistetaan asiakkaiden (työasemien) käyttäminen yksittyisitä (intranet) osoitteista. Tarvittaessa voidaan myös tehdä ns. staattinen osoitteenkääntö, jossa palvelin on sisäverkossa ja käyttää intranet-osoitetta
