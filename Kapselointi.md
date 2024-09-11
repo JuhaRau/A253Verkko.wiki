@@ -57,11 +57,11 @@ Työaseman täytyy tietää palvelimen IP-osoite ja palvelinohjelman käyttämä
 # Osoitteenkääntöpalvelu
 Edellisessä kuvassa työasemat käyttävät intranet-osoitteita, joista ei voi todellisuudessa käydä suoraan internet-liikennettä. Työaseman IP-osoite pitää vaihtaa julkiseksi IP-osoitteeksi ennen reititystä internettiin. IPv4-toteutuksissa tämä tehdään yleensä reitittimen asennetun NAT-palvelimen (Network Address Translation) avulla. Alkuperäinen NAT toimii siten, että organisaatiolla on esim. 100kpl julkisia IP-osoitteita, jotka annetaan koneille silloin, kun ne liikennöivät internettiin. Nykyisin kuitenkin käytetään NAPT-palvelua (Network Address and Port Translation), joissa kaikki sisäverkon koneet käyttävät internet-liikenteessä reitittimen julkista IP-osoitetta ja muutettua porttinumeroa. Tästä saatetaan käyttää myös lyhennettä PAT (Port Address Translation). Arkikielessä termi on yleensä pelkkä NAT.
 
-![NATversion2](https://github.com/user-attachments/assets/fe2fc72f-01db-44db-95b1-3d8db96fd6e0)
+![NATi](https://github.com/user-attachments/assets/d68c1794-1309-4e0e-9fdd-c9c04322cdc5)
 
 Kuvassa NAPT-palvelu luo uudet soketit paluupaketteja varten. Niissä vastaanottajana on Reitin-NAPT-palvelimen julkinen IP-osoite ja jokainen yhteys saa uuden porttinumeron, esim 10 000 eteenpäin. Yhteyksien ylläpito perustuu yksinkertaiseen taulukkoon:
 
 | Alkuperäinen Lähettäjä | Alkuperäinen Vastaanottaja | Muutettu Lähettäjä | Muutettu Vastaanottaja |
 |---|---|---|---|
-192.168.253.102 : 3201 | 135.181.140.230 : 447 | 83.138.183.2 : 10001 | 135.181.140.230 : 447
+192.168.253.102 : 32101 | 135.181.140.230 : 447 | 83.138.183.2 : 10001 | 135.181.140.230 : 447
 192.168.253.150 : 12553 | 135.181.140.230 : 447 | 83.138.183.2 : 10002 | 135.181.140.230 : 447
