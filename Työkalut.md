@@ -64,7 +64,7 @@ Työkalu on tarkoitettu nimenselvitysongelmien hakemiseen. Komennolla on suora j
 
 Komennon ohjeet saa näkyville interaktiivisessa tilassa komennolla 'help'. Ohje näyttää seuraavalta:
 
-´´´
+```
 C:\Windows\System32>nslookup /?
 Usage:
    nslookup [-opt ...]             # interactive mode using default server
@@ -108,4 +108,4 @@ ls [opt] DOMAIN [> FILE] - list addresses in DOMAIN (optional: output to FILE)
     -t TYPE     -  list records of the given RFC record type (ex. A,CNAME,MX,NS,PTR etc.)
 view FILE           - sort an 'ls' output file and view it with pg
 exit            - exit the program
-´´´
+```
