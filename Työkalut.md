@@ -163,3 +163,8 @@ NETSTAT [-a] [-b] [-e] [-f] [-i] [-n] [-o] [-p proto] [-r] [-s] [-t] [-x] [-y] [
                 statistics.  If omitted, netstat will print the current
                 configuration information once.
 ```
+
+## IPCONFIG
+Näyttää koneen käytössä olevat asetukset. Jos ne on saatu DHCP-palvelimelta, ne voidaan vaihtaa pääkäyttäjätilassa (run as administrator).
+
+'ipconfig /all' näyttää kaikkien verkkokorttien asetukset, myös virtuaalikorttien. 'ipconfig /release poistaa DHCP-palvelimelta saadut asetukset käytöstä. 'ipconfig /renew' pyytää palvelimelta uudet asetukset.
