@@ -109,6 +109,7 @@ ls [opt] DOMAIN [> FILE] - list addresses in DOMAIN (optional: output to FILE)
 view FILE           - sort an 'ls' output file and view it with pg
 exit            - exit the program
 ```
+
 'nslookup www.raseko.fi 8.8.8.8' komennolla kysytään rasekon web-palvelimen tietoja Googlen DNS-palvelimelta '8.8.8.8'.
 
 ![DNSForward](https://github.com/user-attachments/assets/47236e06-175e-4988-b7a5-50538134d4c6)
@@ -188,4 +189,62 @@ over a maximum of 30 hops:
   8    17 ms    10 ms     8 ms  hel1-dc3-ex9k1.hetzner.com [213.239.224.126]
   9     *        *        *     Request timed out.
 ```
+
 Kuvasta nähdään, että ensimmäinen reititin on koneen oletusyhdyskäytävä (default gateway) '192.168.253.1', josta liikenne menee edelleen Rasekon sisäverkon reitittimelle '192.168.66.1'. Seuraava IP-osoite on julkinen ja laitteella on myös nimi, joka kertoo sen kuuluvan DNA:lle. **FICIX** (Finnish Commercial Internet Exchange) on suomalaisten internetoperaattoreiden omistama yritys, joka huolehtii operaattoriverkkojen välisestä reitityksestä.
+
+## ROUTE
+Komennon avulla hallitaan Windows-koneen reititystä. Nykyinen reititystaulu saadaan näkyviin komennolla 'route print'.
+
+```
+C:\Windows\System32>route print
+===========================================================================
+Interface List
+ 15...84 a9 3e 8c 24 89 ......Hyper-V Virtual Ethernet Adapter #2
+  1...........................Software Loopback Interface 1
+ 19...00 15 5d 23 0d 00 ......Hyper-V Virtual Ethernet Adapter
+===========================================================================
+
+IPv4 Route Table
+===========================================================================
+Active Routes:
+Network Destination        Netmask          Gateway       Interface  Metric
+          0.0.0.0          0.0.0.0    192.168.253.1  192.168.253.102     25
+        127.0.0.0        255.0.0.0         On-link         127.0.0.1    331
+        127.0.0.1  255.255.255.255         On-link         127.0.0.1    331
+  127.255.255.255  255.255.255.255         On-link         127.0.0.1    331
+     172.26.176.0    255.255.240.0         On-link      172.26.176.1   5256
+     172.26.176.1  255.255.255.255         On-link      172.26.176.1   5256
+   172.26.191.255  255.255.255.255         On-link      172.26.176.1   5256
+    192.168.253.0    255.255.255.0         On-link   192.168.253.102    281
+  192.168.253.102  255.255.255.255         On-link   192.168.253.102    281
+  192.168.253.255  255.255.255.255         On-link   192.168.253.102    281
+        224.0.0.0        240.0.0.0         On-link         127.0.0.1    331
+        224.0.0.0        240.0.0.0         On-link   192.168.253.102    281
+        224.0.0.0        240.0.0.0         On-link      172.26.176.1   5256
+  255.255.255.255  255.255.255.255         On-link         127.0.0.1    331
+  255.255.255.255  255.255.255.255         On-link   192.168.253.102    281
+  255.255.255.255  255.255.255.255         On-link      172.26.176.1   5256
+===========================================================================
+Persistent Routes:
+  None
+
+IPv6 Route Table
+===========================================================================
+Active Routes:
+ If Metric Network Destination      Gateway
+  1    331 ::1/128                  On-link
+ 15    281 fe80::/64                On-link
+ 19   5256 fe80::/64                On-link
+ 19   5256 fe80::1d9f:ca08:fcd1:a772/128
+                                    On-link
+ 15    281 fe80::cbb1:3e3a:2266:50c9/128
+                                    On-link
+  1    331 ff00::/8                 On-link
+ 15    281 ff00::/8                 On-link
+ 19   5256 ff00::/8                 On-link
+===========================================================================
+Persistent Routes:
+  None
+```
+
+Verkko ja maski '0.0.0.0' tarkoittaa mitä tahansa verkkoa tai maskia, jota ei ole erikseen mainittu reititystaulussa. Sitä käytetään oletusreitin määrittelyyn. Oletusreitti johtaa aina lähimpään reitittimeen eli oletusyhdyskäytävään (default gateway) Gateway-sarakkeessa on sen IP-osoite '192.168.253.1'. Interface-sarakkeessa on sen verkkokortin IP-osoite, josta on yhteys ko.reitittimeen. Metric-sarake kertoo yhteyden suhteellisen nopeuden. '127.0.0.1'-osoitetta kone käyttää keskustellessaan itsensä kanssa. 'On-link'-merkintä tarkoittaa, ettei yhteyden muodostamiseen tarvita reititintä.
