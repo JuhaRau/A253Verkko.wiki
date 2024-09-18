@@ -20,6 +20,8 @@ Työkalua käytetään testipakettien lähettämiseen. Kun yhteyttä halutaan te
 'ping /?' näyttää komennon syntaksin ja käytettävissä olevat parametrit.
 
 ```
+C:\Windows\System32>ping /?
+
 Usage: ping [-t] [-a] [-n count] [-l size] [-f] [-i TTL] [-v TOS]
             [-r count] [-s count] [[-j host-list] | [-k host-list]]
             [-w timeout] [-R] [-S srcaddr] [-c compartment] [-p]
