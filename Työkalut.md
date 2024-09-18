@@ -19,7 +19,7 @@ Työkalua käytetään testipakettien lähettämiseen. Kun yhteyttä halutaan te
 
 'ping /?' näyttää komennon syntaksin ja käytettävissä olevat parametrit.
 
-'''shell
+```shell
 Usage: ping [-t] [-a] [-n count] [-l size] [-f] [-i TTL] [-v TOS]
             [-r count] [-s count] [[-j host-list] | [-k host-list]]
             [-w timeout] [-R] [-S srcaddr] [-c compartment] [-p]
@@ -51,6 +51,6 @@ Options:
     -p             Ping a Hyper-V Network Virtualization provider address.
     -4             Force using IPv4.
     -6             Force using IPv6.
-'''
+```
 
 Hakasulut '[ ]' tarkoittavat valinnaista (optional) parametria.
