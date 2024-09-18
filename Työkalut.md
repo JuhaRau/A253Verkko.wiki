@@ -109,3 +109,4 @@ ls [opt] DOMAIN [> FILE] - list addresses in DOMAIN (optional: output to FILE)
 view FILE           - sort an 'ls' output file and view it with pg
 exit            - exit the program
 ```
+'nslookup www.raseko.fi 8.8.8.8' komennolla kysytään rasekon web-palvelimen tietoja Googlen DNS-palvelimelta '8.8.8.8'.
